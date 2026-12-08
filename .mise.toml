@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 [tools]
 go = "1.27.4"
-terraform = "1.17.2"
+terraform = "1.17.3"
 "aqua:helm" = "4.3.3"
 "aqua:kubernetes/kubectl" = "1.37.2"
 "aqua:google/yamlfmt" = "v0.21.0"
