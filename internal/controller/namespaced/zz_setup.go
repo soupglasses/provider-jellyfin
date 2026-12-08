@@ -10,6 +10,7 @@ import (
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
 	brandingconfiguration "github.com/ThePhaseless/terraform-provider-jellyfin/crossplane/internal/controller/namespaced/jellyfin/brandingconfiguration"
+	encodingconfiguration "github.com/ThePhaseless/terraform-provider-jellyfin/crossplane/internal/controller/namespaced/jellyfin/encodingconfiguration"
 	library "github.com/ThePhaseless/terraform-provider-jellyfin/crossplane/internal/controller/namespaced/jellyfin/library"
 	networkingconfiguration "github.com/ThePhaseless/terraform-provider-jellyfin/crossplane/internal/controller/namespaced/jellyfin/networkingconfiguration"
 	plugin "github.com/ThePhaseless/terraform-provider-jellyfin/crossplane/internal/controller/namespaced/jellyfin/plugin"
@@ -24,6 +25,7 @@ import (
 func Setup(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		brandingconfiguration.Setup,
+		encodingconfiguration.Setup,
 		library.Setup,
 		networkingconfiguration.Setup,
 		plugin.Setup,
@@ -44,6 +46,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		brandingconfiguration.SetupGated,
+		encodingconfiguration.SetupGated,
 		library.SetupGated,
 		networkingconfiguration.SetupGated,
 		plugin.SetupGated,
@@ -63,6 +66,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 func SetupWebhookWithManager(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
 		brandingconfiguration.SetupWebhookWithManager,
+		encodingconfiguration.SetupWebhookWithManager,
 		library.SetupWebhookWithManager,
 		networkingconfiguration.SetupWebhookWithManager,
 		plugin.SetupWebhookWithManager,

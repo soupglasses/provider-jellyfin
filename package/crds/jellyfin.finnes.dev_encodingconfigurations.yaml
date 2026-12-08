@@ -1,0 +1,675 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: encodingconfigurations.jellyfin.finnes.dev
+spec:
+  group: jellyfin.finnes.dev
+  names:
+    categories:
+      - crossplane
+      - managed
+      - jellyfin
+    kind: EncodingConfiguration
+    listKind: EncodingConfigurationList
+    plural: encodingconfigurations
+    singular: encodingconfiguration
+  scope: Namespaced
+  versions:
+    - additionalPrinterColumns:
+        - jsonPath: .status.conditions[?(@.type=='Synced')].status
+          name: SYNCED
+          type: string
+        - jsonPath: .status.conditions[?(@.type=='Ready')].status
+          name: READY
+          type: string
+        - jsonPath: .metadata.annotations.crossplane\.io/external-name
+          name: EXTERNAL-NAME
+          type: string
+        - jsonPath: .metadata.creationTimestamp
+          name: AGE
+          type: date
+      name: v1alpha1
+      schema:
+        openAPIV3Schema:
+          description: EncodingConfiguration is the Schema for the EncodingConfigurations API. <no value>
+          properties:
+            apiVersion:
+              description: |-
+                APIVersion defines the versioned schema of this representation of an object.
+                Servers should convert recognized schemas to the latest internal value, and
+                may reject unrecognized values.
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+              type: string
+            kind:
+              description: |-
+                Kind is a string value representing the REST resource this object represents.
+                Servers may infer this from the endpoint the client submits requests to.
+                Cannot be updated.
+                In CamelCase.
+                More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+              type: string
+            metadata:
+              type: object
+            spec:
+              description: EncodingConfigurationSpec defines the desired state of EncodingConfiguration
+              properties:
+                forProvider:
+                  properties:
+                    allowAv1Encoding:
+                      description: Whether AV1 encoding is allowed.
+                      type: boolean
+                    allowHevcEncoding:
+                      description: Whether HEVC encoding is allowed.
+                      type: boolean
+                    allowOnDemandMetadataBasedKeyframeExtractionForExtensions:
+                      description: Extensions allowing on-demand metadata-based keyframe extraction.
+                      items:
+                        type: string
+                      type: array
+                    deinterlaceDoubleRate:
+                      description: Whether deinterlace double rate is enabled.
+                      type: boolean
+                    deinterlaceMethod:
+                      description: Deinterlace method. One of `yadif`, `bwdif`.
+                      type: string
+                    downMixAudioBoost:
+                      description: Down-mix audio boost.
+                      type: number
+                    downMixStereoAlgorithm:
+                      description: Down-mix stereo algorithm. One of `None`, `Dave750`, `NightmodeDialogue`,
+                        `Rfc7845`, `Ac4`.
+                      type: string
+                    enableAudioVbr:
+                      description: Whether audio VBR is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10Hevc:
+                      description: Whether 10-bit HEVC decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10HevcRext:
+                      description: Whether 10-bit HEVC RExt decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10Vp9:
+                      description: Whether 10-bit VP9 decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth12HevcRext:
+                      description: Whether 12-bit HEVC RExt decoding is enabled.
+                      type: boolean
+                    enableEnhancedNvdecDecoder:
+                      description: Whether enhanced NVDEC decoder is enabled.
+                      type: boolean
+                    enableFallbackFont:
+                      description: Whether fallback font is enabled.
+                      type: boolean
+                    enableHardwareEncoding:
+                      description: Whether hardware encoding is enabled.
+                      type: boolean
+                    enableIntelLowPowerH264HwEncoder:
+                      description: Whether Intel low-power H264 hardware encoder is enabled.
+                      type: boolean
+                    enableIntelLowPowerHevcHwEncoder:
+                      description: Whether Intel low-power HEVC hardware encoder is enabled.
+                      type: boolean
+                    enableSegmentDeletion:
+                      description: Whether segment deletion is enabled.
+                      type: boolean
+                    enableSubtitleExtraction:
+                      description: Whether subtitle extraction is enabled.
+                      type: boolean
+                    enableThrottling:
+                      description: Whether throttling is enabled.
+                      type: boolean
+                    enableTonemapping:
+                      description: Whether tonemapping is enabled.
+                      type: boolean
+                    enableVideoToolboxTonemapping:
+                      description: Whether VideoToolbox tonemapping is enabled.
+                      type: boolean
+                    enableVppTonemapping:
+                      description: Whether VPP tonemapping is enabled.
+                      type: boolean
+                    encoderAppPath:
+                      description: Encoder application path.
+                      type: string
+                    encoderAppPathDisplay:
+                      description: Encoder application display path.
+                      type: string
+                    encoderPreset:
+                      description: Encoder preset. One of `auto`, `placebo`, `veryslow`, `slower`, `slow`,
+                        `medium`, `fast`, `faster`, `veryfast`, `superfast`, `ultrafast`.
+                      type: string
+                    encodingThreadCount:
+                      description: Encoding thread count.
+                      type: number
+                    fallbackFontPath:
+                      description: Fallback font path.
+                      type: string
+                    h264Crf:
+                      description: H264 CRF.
+                      type: number
+                    h265Crf:
+                      description: H265 CRF.
+                      type: number
+                    hardwareAccelerationType:
+                      description: Hardware acceleration type. One of `none`, `amf`, `qsv`, `nvenc`, `v4l2m2m`,
+                        `vaapi`, `videotoolbox`, `rkmpp`.
+                      type: string
+                    hardwareDecodingCodecs:
+                      description: Hardware decoding codecs.
+                      items:
+                        type: string
+                      type: array
+                    hlsAudioSeekStrategy:
+                      description: Method used to seek the audio stream when transcoding HLS segments.
+                        One of `TrimCopiedAudio`, `TranscodeAudio`.
+                      type: string
+                    maxMuxingQueueSize:
+                      description: Max muxing queue size.
+                      type: number
+                    preferSystemNativeHwDecoder:
+                      description: Whether to prefer system native hardware decoder.
+                      type: boolean
+                    qsvDevice:
+                      description: QSV device.
+                      type: string
+                    segmentKeepSeconds:
+                      description: Segment keep time in seconds.
+                      type: number
+                    subtitleExtractionTimeoutMinutes:
+                      description: Subtitle extraction timeout in minutes.
+                      type: number
+                    throttleDelaySeconds:
+                      description: Throttle delay in seconds.
+                      type: number
+                    tonemappingAlgorithm:
+                      description: Tonemapping algorithm. One of `none`, `clip`, `linear`, `gamma`, `reinhard`,
+                        `hable`, `mobius`, `bt2390`.
+                      type: string
+                    tonemappingDesat:
+                      description: Tonemapping desaturation.
+                      type: number
+                    tonemappingMode:
+                      description: Tonemapping mode. One of `auto`, `max`, `rgb`, `lum`, `itp`.
+                      type: string
+                    tonemappingParam:
+                      description: Tonemapping parameter.
+                      type: number
+                    tonemappingPeak:
+                      description: Tonemapping peak.
+                      type: number
+                    tonemappingRange:
+                      description: Tonemapping range. One of `auto`, `tv`, `pc`.
+                      type: string
+                    transcodingTempPath:
+                      description: Transcoding temporary path.
+                      type: string
+                    vaapiDevice:
+                      description: VAAPI device.
+                      type: string
+                    vppTonemappingBrightness:
+                      description: VPP tonemapping brightness.
+                      type: number
+                    vppTonemappingContrast:
+                      description: VPP tonemapping contrast.
+                      type: number
+                  type: object
+                initProvider:
+                  description: |-
+                    THIS IS A BETA FIELD. It will be honored
+                    unless the Management Policies feature flag is disabled.
+                    InitProvider holds the same fields as ForProvider, with the exception
+                    of Identifier and other resource reference fields. The fields that are
+                    in InitProvider are merged into ForProvider when the resource is created.
+                    The same fields are also added to the terraform ignore_changes hook, to
+                    avoid updating them after creation. This is useful for fields that are
+                    required on creation, but we do not desire to update them after creation,
+                    for example because of an external controller is managing them, like an
+                    autoscaler.
+                  properties:
+                    allowAv1Encoding:
+                      description: Whether AV1 encoding is allowed.
+                      type: boolean
+                    allowHevcEncoding:
+                      description: Whether HEVC encoding is allowed.
+                      type: boolean
+                    allowOnDemandMetadataBasedKeyframeExtractionForExtensions:
+                      description: Extensions allowing on-demand metadata-based keyframe extraction.
+                      items:
+                        type: string
+                      type: array
+                    deinterlaceDoubleRate:
+                      description: Whether deinterlace double rate is enabled.
+                      type: boolean
+                    deinterlaceMethod:
+                      description: Deinterlace method. One of `yadif`, `bwdif`.
+                      type: string
+                    downMixAudioBoost:
+                      description: Down-mix audio boost.
+                      type: number
+                    downMixStereoAlgorithm:
+                      description: Down-mix stereo algorithm. One of `None`, `Dave750`, `NightmodeDialogue`,
+                        `Rfc7845`, `Ac4`.
+                      type: string
+                    enableAudioVbr:
+                      description: Whether audio VBR is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10Hevc:
+                      description: Whether 10-bit HEVC decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10HevcRext:
+                      description: Whether 10-bit HEVC RExt decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10Vp9:
+                      description: Whether 10-bit VP9 decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth12HevcRext:
+                      description: Whether 12-bit HEVC RExt decoding is enabled.
+                      type: boolean
+                    enableEnhancedNvdecDecoder:
+                      description: Whether enhanced NVDEC decoder is enabled.
+                      type: boolean
+                    enableFallbackFont:
+                      description: Whether fallback font is enabled.
+                      type: boolean
+                    enableHardwareEncoding:
+                      description: Whether hardware encoding is enabled.
+                      type: boolean
+                    enableIntelLowPowerH264HwEncoder:
+                      description: Whether Intel low-power H264 hardware encoder is enabled.
+                      type: boolean
+                    enableIntelLowPowerHevcHwEncoder:
+                      description: Whether Intel low-power HEVC hardware encoder is enabled.
+                      type: boolean
+                    enableSegmentDeletion:
+                      description: Whether segment deletion is enabled.
+                      type: boolean
+                    enableSubtitleExtraction:
+                      description: Whether subtitle extraction is enabled.
+                      type: boolean
+                    enableThrottling:
+                      description: Whether throttling is enabled.
+                      type: boolean
+                    enableTonemapping:
+                      description: Whether tonemapping is enabled.
+                      type: boolean
+                    enableVideoToolboxTonemapping:
+                      description: Whether VideoToolbox tonemapping is enabled.
+                      type: boolean
+                    enableVppTonemapping:
+                      description: Whether VPP tonemapping is enabled.
+                      type: boolean
+                    encoderAppPath:
+                      description: Encoder application path.
+                      type: string
+                    encoderAppPathDisplay:
+                      description: Encoder application display path.
+                      type: string
+                    encoderPreset:
+                      description: Encoder preset. One of `auto`, `placebo`, `veryslow`, `slower`, `slow`,
+                        `medium`, `fast`, `faster`, `veryfast`, `superfast`, `ultrafast`.
+                      type: string
+                    encodingThreadCount:
+                      description: Encoding thread count.
+                      type: number
+                    fallbackFontPath:
+                      description: Fallback font path.
+                      type: string
+                    h264Crf:
+                      description: H264 CRF.
+                      type: number
+                    h265Crf:
+                      description: H265 CRF.
+                      type: number
+                    hardwareAccelerationType:
+                      description: Hardware acceleration type. One of `none`, `amf`, `qsv`, `nvenc`, `v4l2m2m`,
+                        `vaapi`, `videotoolbox`, `rkmpp`.
+                      type: string
+                    hardwareDecodingCodecs:
+                      description: Hardware decoding codecs.
+                      items:
+                        type: string
+                      type: array
+                    hlsAudioSeekStrategy:
+                      description: Method used to seek the audio stream when transcoding HLS segments.
+                        One of `TrimCopiedAudio`, `TranscodeAudio`.
+                      type: string
+                    maxMuxingQueueSize:
+                      description: Max muxing queue size.
+                      type: number
+                    preferSystemNativeHwDecoder:
+                      description: Whether to prefer system native hardware decoder.
+                      type: boolean
+                    qsvDevice:
+                      description: QSV device.
+                      type: string
+                    segmentKeepSeconds:
+                      description: Segment keep time in seconds.
+                      type: number
+                    subtitleExtractionTimeoutMinutes:
+                      description: Subtitle extraction timeout in minutes.
+                      type: number
+                    throttleDelaySeconds:
+                      description: Throttle delay in seconds.
+                      type: number
+                    tonemappingAlgorithm:
+                      description: Tonemapping algorithm. One of `none`, `clip`, `linear`, `gamma`, `reinhard`,
+                        `hable`, `mobius`, `bt2390`.
+                      type: string
+                    tonemappingDesat:
+                      description: Tonemapping desaturation.
+                      type: number
+                    tonemappingMode:
+                      description: Tonemapping mode. One of `auto`, `max`, `rgb`, `lum`, `itp`.
+                      type: string
+                    tonemappingParam:
+                      description: Tonemapping parameter.
+                      type: number
+                    tonemappingPeak:
+                      description: Tonemapping peak.
+                      type: number
+                    tonemappingRange:
+                      description: Tonemapping range. One of `auto`, `tv`, `pc`.
+                      type: string
+                    transcodingTempPath:
+                      description: Transcoding temporary path.
+                      type: string
+                    vaapiDevice:
+                      description: VAAPI device.
+                      type: string
+                    vppTonemappingBrightness:
+                      description: VPP tonemapping brightness.
+                      type: number
+                    vppTonemappingContrast:
+                      description: VPP tonemapping contrast.
+                      type: number
+                  type: object
+                managementPolicies:
+                  default:
+                    - '*'
+                  description: |-
+                    THIS IS A BETA FIELD. It is on by default but can be opted out
+                    through a Crossplane feature flag.
+                    ManagementPolicies specify the array of actions Crossplane is allowed to
+                    take on the managed and external resources.
+                    See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                    and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                  items:
+                    description: |-
+                      A ManagementAction represents an action that the Crossplane controllers
+                      can take on an external resource.
+                    enum:
+                      - Observe
+                      - Create
+                      - Update
+                      - Delete
+                      - LateInitialize
+                      - '*'
+                    type: string
+                  type: array
+                providerConfigRef:
+                  default:
+                    kind: ClusterProviderConfig
+                    name: default
+                  description: |-
+                    ProviderConfigReference specifies how the provider that will be used to
+                    create, observe, update, and delete this managed resource should be
+                    configured.
+                  properties:
+                    kind:
+                      description: Kind of the referenced object.
+                      type: string
+                    name:
+                      description: Name of the referenced object.
+                      type: string
+                  required:
+                    - kind
+                    - name
+                  type: object
+                writeConnectionSecretToRef:
+                  description: |-
+                    WriteConnectionSecretToReference specifies the namespace and name of a
+                    Secret to which any connection details for this managed resource should
+                    be written. Connection details frequently include the endpoint, username,
+                    and password required to connect to the managed resource.
+                  properties:
+                    name:
+                      description: Name of the secret.
+                      type: string
+                  required:
+                    - name
+                  type: object
+              required:
+                - forProvider
+              type: object
+            status:
+              description: EncodingConfigurationStatus defines the observed state of EncodingConfiguration.
+              properties:
+                atProvider:
+                  properties:
+                    allowAv1Encoding:
+                      description: Whether AV1 encoding is allowed.
+                      type: boolean
+                    allowHevcEncoding:
+                      description: Whether HEVC encoding is allowed.
+                      type: boolean
+                    allowOnDemandMetadataBasedKeyframeExtractionForExtensions:
+                      description: Extensions allowing on-demand metadata-based keyframe extraction.
+                      items:
+                        type: string
+                      type: array
+                    deinterlaceDoubleRate:
+                      description: Whether deinterlace double rate is enabled.
+                      type: boolean
+                    deinterlaceMethod:
+                      description: Deinterlace method. One of `yadif`, `bwdif`.
+                      type: string
+                    downMixAudioBoost:
+                      description: Down-mix audio boost.
+                      type: number
+                    downMixStereoAlgorithm:
+                      description: Down-mix stereo algorithm. One of `None`, `Dave750`, `NightmodeDialogue`,
+                        `Rfc7845`, `Ac4`.
+                      type: string
+                    enableAudioVbr:
+                      description: Whether audio VBR is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10Hevc:
+                      description: Whether 10-bit HEVC decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10HevcRext:
+                      description: Whether 10-bit HEVC RExt decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth10Vp9:
+                      description: Whether 10-bit VP9 decoding is enabled.
+                      type: boolean
+                    enableDecodingColorDepth12HevcRext:
+                      description: Whether 12-bit HEVC RExt decoding is enabled.
+                      type: boolean
+                    enableEnhancedNvdecDecoder:
+                      description: Whether enhanced NVDEC decoder is enabled.
+                      type: boolean
+                    enableFallbackFont:
+                      description: Whether fallback font is enabled.
+                      type: boolean
+                    enableHardwareEncoding:
+                      description: Whether hardware encoding is enabled.
+                      type: boolean
+                    enableIntelLowPowerH264HwEncoder:
+                      description: Whether Intel low-power H264 hardware encoder is enabled.
+                      type: boolean
+                    enableIntelLowPowerHevcHwEncoder:
+                      description: Whether Intel low-power HEVC hardware encoder is enabled.
+                      type: boolean
+                    enableSegmentDeletion:
+                      description: Whether segment deletion is enabled.
+                      type: boolean
+                    enableSubtitleExtraction:
+                      description: Whether subtitle extraction is enabled.
+                      type: boolean
+                    enableThrottling:
+                      description: Whether throttling is enabled.
+                      type: boolean
+                    enableTonemapping:
+                      description: Whether tonemapping is enabled.
+                      type: boolean
+                    enableVideoToolboxTonemapping:
+                      description: Whether VideoToolbox tonemapping is enabled.
+                      type: boolean
+                    enableVppTonemapping:
+                      description: Whether VPP tonemapping is enabled.
+                      type: boolean
+                    encoderAppPath:
+                      description: Encoder application path.
+                      type: string
+                    encoderAppPathDisplay:
+                      description: Encoder application display path.
+                      type: string
+                    encoderPreset:
+                      description: Encoder preset. One of `auto`, `placebo`, `veryslow`, `slower`, `slow`,
+                        `medium`, `fast`, `faster`, `veryfast`, `superfast`, `ultrafast`.
+                      type: string
+                    encodingThreadCount:
+                      description: Encoding thread count.
+                      type: number
+                    fallbackFontPath:
+                      description: Fallback font path.
+                      type: string
+                    h264Crf:
+                      description: H264 CRF.
+                      type: number
+                    h265Crf:
+                      description: H265 CRF.
+                      type: number
+                    hardwareAccelerationType:
+                      description: Hardware acceleration type. One of `none`, `amf`, `qsv`, `nvenc`, `v4l2m2m`,
+                        `vaapi`, `videotoolbox`, `rkmpp`.
+                      type: string
+                    hardwareDecodingCodecs:
+                      description: Hardware decoding codecs.
+                      items:
+                        type: string
+                      type: array
+                    hlsAudioSeekStrategy:
+                      description: Method used to seek the audio stream when transcoding HLS segments.
+                        One of `TrimCopiedAudio`, `TranscodeAudio`.
+                      type: string
+                    id:
+                      type: string
+                    maxMuxingQueueSize:
+                      description: Max muxing queue size.
+                      type: number
+                    preferSystemNativeHwDecoder:
+                      description: Whether to prefer system native hardware decoder.
+                      type: boolean
+                    qsvDevice:
+                      description: QSV device.
+                      type: string
+                    segmentKeepSeconds:
+                      description: Segment keep time in seconds.
+                      type: number
+                    subtitleExtractionTimeoutMinutes:
+                      description: Subtitle extraction timeout in minutes.
+                      type: number
+                    throttleDelaySeconds:
+                      description: Throttle delay in seconds.
+                      type: number
+                    tonemappingAlgorithm:
+                      description: Tonemapping algorithm. One of `none`, `clip`, `linear`, `gamma`, `reinhard`,
+                        `hable`, `mobius`, `bt2390`.
+                      type: string
+                    tonemappingDesat:
+                      description: Tonemapping desaturation.
+                      type: number
+                    tonemappingMode:
+                      description: Tonemapping mode. One of `auto`, `max`, `rgb`, `lum`, `itp`.
+                      type: string
+                    tonemappingParam:
+                      description: Tonemapping parameter.
+                      type: number
+                    tonemappingPeak:
+                      description: Tonemapping peak.
+                      type: number
+                    tonemappingRange:
+                      description: Tonemapping range. One of `auto`, `tv`, `pc`.
+                      type: string
+                    transcodingTempPath:
+                      description: Transcoding temporary path.
+                      type: string
+                    vaapiDevice:
+                      description: VAAPI device.
+                      type: string
+                    vppTonemappingBrightness:
+                      description: VPP tonemapping brightness.
+                      type: number
+                    vppTonemappingContrast:
+                      description: VPP tonemapping contrast.
+                      type: number
+                  type: object
+                conditions:
+                  description: Conditions of the resource.
+                  items:
+                    description: A Condition that may apply to a resource.
+                    properties:
+                      lastTransitionTime:
+                        description: |-
+                          LastTransitionTime is the last time this condition transitioned from one
+                          status to another.
+                        format: date-time
+                        type: string
+                      message:
+                        description: |-
+                          A Message containing details about this condition's last transition from
+                          one status to another, if any.
+                        type: string
+                      observedGeneration:
+                        description: |-
+                          ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                          For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                          with respect to the current state of the instance.
+                        format: int64
+                        type: integer
+                      reason:
+                        description: A Reason for this condition's last transition from one status to
+                          another.
+                        type: string
+                      status:
+                        description: Status of this condition; is it currently True, False, or Unknown?
+                        type: string
+                      type:
+                        description: |-
+                          Type of this condition. At most one of each condition type may apply to
+                          a resource at any point in time.
+                        type: string
+                    required:
+                      - lastTransitionTime
+                      - reason
+                      - status
+                      - type
+                    type: object
+                  type: array
+                  x-kubernetes-list-map-keys:
+                    - type
+                  x-kubernetes-list-type: map
+                lastHandledReconcileAt:
+                  description: |-
+                    LastHandledReconcileAt holds the value of the most recent
+                    reconcile-requested-at annotation token that the controller has
+                    processed. Users can compare this to the annotation to determine
+                    whether a reconcile request has been handled.
+                  type: string
+                observedGeneration:
+                  description: |-
+                    ObservedGeneration is the latest metadata.generation
+                    which resulted in either a ready state, or stalled due to error
+                    it can not recover from without human intervention.
+                  format: int64
+                  type: integer
+              type: object
+          required:
+            - spec
+          type: object
+      served: true
+      storage: true
+      subresources:
+        status: {}

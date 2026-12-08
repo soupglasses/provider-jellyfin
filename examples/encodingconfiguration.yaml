@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Sofie Finnes <sofie+git@finnes.dev>
+# SPDX-License-Identifier: MPL-2.0
+apiVersion: jellyfin.finnes.dev/v1alpha1
+kind: EncodingConfiguration
+metadata:
+  name: jellyfin
+  namespace: media
+  annotations:
+    crossplane.io/external-name: encoding
+spec:
+  managementPolicies: [Observe, Create, Update]
+  providerConfigRef:
+    kind: ProviderConfig
+    name: jellyfin
+  forProvider:
+    hardwareAccelerationType: nvenc
+    enableHardwareEncoding: true
+    hardwareDecodingCodecs: [h264, hevc]

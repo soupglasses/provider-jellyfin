@@ -26,7 +26,7 @@ func WithSchema(raw []byte, group string) *ujconfig.Provider {
 		ujconfig.WithTerraformPluginFrameworkIncludeList([]string{
 			"jellyfin_plugin_configuration$", "jellyfin_plugin$", "jellyfin_plugin_repository$",
 			"jellyfin_library$", "jellyfin_system_configuration$", "jellyfin_networking_configuration$",
-			"jellyfin_branding_configuration$", "jellyfin_scheduled_task$",
+			"jellyfin_branding_configuration$", "jellyfin_encoding_configuration$", "jellyfin_scheduled_task$",
 		}), ujconfig.WithTerraformPluginFrameworkProvider(FrameworkProvider()))
 	p.BasePackages = ujconfig.BasePackages{}
 	p.AddResourceConfigurator("jellyfin_plugin_configuration", func(r *ujconfig.Resource) {
@@ -66,7 +66,8 @@ func WithSchema(raw []byte, group string) *ujconfig.Provider {
 	for name, kind := range map[string]string{
 		"plugin_configuration": "PluginConfiguration", "plugin": "Plugin", "plugin_repository": "PluginRepository",
 		"library": "Library", "system_configuration": "SystemConfiguration", "networking_configuration": "NetworkingConfiguration",
-		"branding_configuration": "BrandingConfiguration", "scheduled_task": "ScheduledTask",
+		"branding_configuration": "BrandingConfiguration", "encoding_configuration": "EncodingConfiguration",
+		"scheduled_task": "ScheduledTask",
 	} {
 		p.AddResourceConfigurator("jellyfin_"+name, func(r *ujconfig.Resource) {
 			r.Kind, r.ShortGroup, r.UseAsync = kind, "", false

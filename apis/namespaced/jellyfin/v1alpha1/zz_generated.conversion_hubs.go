@@ -10,6 +10,9 @@ package v1alpha1
 func (tr *BrandingConfiguration) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *EncodingConfiguration) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Library) Hub() {}
 
 // Hub marks this type as a conversion hub.

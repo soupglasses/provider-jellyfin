@@ -5,7 +5,7 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 provider=$(yq .metadata.name package/crossplane.yaml)
 package_file=${PROVIDER_PACKAGE:-/tmp/$provider.xpkg}
-manifests=examples/systemconfiguration.yaml,examples/networkingconfiguration.yaml,examples/brandingconfiguration.yaml,examples/library.yaml
+manifests=examples/systemconfiguration.yaml,examples/networkingconfiguration.yaml,examples/brandingconfiguration.yaml,examples/encodingconfiguration.yaml,examples/library.yaml
 [[ -s "$package_file" ]] || { echo "Build $package_file first: mise run build" >&2; exit 1; }
 export KIND_CLUSTER_NAME="$provider-e2e-$$"
 registry="$KIND_CLUSTER_NAME-registry"

@@ -41,7 +41,7 @@ spec:
                       expect_permission yes system:serviceaccount:crossplane-system:crossplane "$verb" "$resource" --namespace media
                   done
               done
-              for resource in providerconfigs brandingconfigurations libraries networkingconfigurations \
+              for resource in providerconfigs brandingconfigurations encodingconfigurations libraries networkingconfigurations \
                   pluginconfigurations pluginrepositories plugins scheduledtasks systemconfigurations; do
                   scope=$(kubectl get crd "$resource.jellyfin.finnes.dev" --output jsonpath='{.spec.scope}')
                   if [[ $scope != Namespaced ]]; then
